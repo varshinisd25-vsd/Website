@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddarameshwara Provision Stores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="catalog-panel" aria-labelledby="catalog-title">
+      <div class="panel-heading">
+        <h2 id="catalog-title">Available Store Items</h2>
+        <span id="item-count" class="count-pill"></span>
+      </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <section class="store-panel" aria-labelledby="store-title">
+      <div class="brand-strip">
+        <span class="store-mark">SP</span>
+        <div>
+          <p class="kicker">Daily groceries and essentials</p>
+          <h1 id="store-title">Siddarameshwara Provision Stores</h1>
+        </div>
+      </div>
+
+      <div class="search-area">
+        <label for="item-input">Enter the item you want</label>
+        <div class="search-row">
+          <input
+            id="item-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Example: rice, sugar, toor dal"
+            list="item-suggestions"
+          >
+          <button id="search-btn" type="button">Check Price</button>
+        </div>
+        <datalist id="item-suggestions"></datalist>
+        <p class="helper-text">You can search as many items as you want. Matching items will be added below.</p>
+      </div>
+
+      <div id="result" class="result-box" aria-live="polite">
+        <span class="muted">Start by typing an item name. Available items can be added to your cart.</span>
+      </div>
+    </section>
+
+    <section class="cart-panel" aria-labelledby="cart-title">
+      <div class="panel-heading">
+        <h2 id="cart-title">Your Cart</h2>
+        <button id="clear-btn" type="button" class="ghost-btn">Clear Cart</button>
+      </div>
+      <div id="cart-list" class="cart-list">
+        <p class="empty-state">No items added yet.</p>
+      </div>
+      <div class="cart-total">
+        <span>Total order price</span>
+        <strong id="cart-total">Rs. 0</strong>
+      </div>
+    </section>
+
+    <section class="checkout-panel" aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Delivery Details</h2>
+      <form id="checkout-form" class="checkout-form">
+        <div class="field-group">
+          <label for="customer-phone">Phone number</label>
+          <input id="customer-phone" type="tel" inputmode="numeric" placeholder="10 digit mobile number" maxlength="10" required>
+        </div>
+
+        <div class="field-group">
+          <label for="customer-address">Delivery address</label>
+          <textarea id="customer-address" rows="4" placeholder="House number, street, area, city" required></textarea>
+        </div>
+
+        <fieldset class="payment-box">
+          <legend>Payment method</legend>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Cash on Delivery" checked>
+            <span>Cash on Delivery</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="UPI">
+            <span>UPI</span>
+          </label>
+        </fieldset>
+
+        <button id="place-order-btn" type="submit">Place Order</button>
+      </form>
+      <div id="order-message" class="order-message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
